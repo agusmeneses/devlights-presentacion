@@ -1,0 +1,12 @@
+// Publicación en Cloudflare Workers (sitio estático: la carpeta web/).
+// El "name" define el link: https://devlights-presentacion.prisma-dev.workers.dev
+// Manual: npx wrangler login (una sola vez) y después npm run publicar.
+// Automático: cada push a main se publica con Workers Builds (ver README).
+{
+  "name": "devlights-presentacion",
+  "account_id": "017a9a65f2465ab44d72f07ba85a4455",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./web"
+  }
+}

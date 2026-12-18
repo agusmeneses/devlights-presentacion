@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olist Analytics Cloud Platform · Grupo 10</title>
+<meta name="description" content="Presentación del trabajo final del Bootcamp 5.0 Data & Cloud de Devlights × AWS: Olist Analytics Cloud Platform, Grupo 10.">
+<meta name="theme-color" content="#f3e6d6">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/fuentes.css">
+<link rel="stylesheet" href="css/presentacion.css">
+</head>
+<body>
+<div id="marco">
+<div id="stage">
+
+  <!-- Textura de papel (se aplica sobre todas las diapositivas) -->
+  <svg class="capa grano" viewBox="0 0 1920 1080" aria-hidden="true"><filter id="ruido"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .33  0 0 0 0 .22  0 0 0 .35 0"/></filter><rect width="1920" height="1080" filter="url(#ruido)"/></svg>
+
+  <!-- ============================================================
+       1 · PORTADA
+       ============================================================ -->
+  <section class="slide" id="s-portada" data-transicion="arcos" aria-label="Portada">
+    <svg class="capa arcos" viewBox="0 0 1920 1080" aria-hidden="true">
+      <circle class="arco" cx="0" cy="0" r="520" fill="#e1a16a"/>
+      <circle class="arco" cx="0" cy="0" r="410" fill="#ffad87"/>
+      <circle class="arco" cx="0" cy="0" r="300" fill="#ffe5de"/>
+    </svg>
+    <div class="kicker mono"><span>Bootcamp 5.0 — Data &amp; Cloud</span><span>Trabajo final integrador</span><span>Grupo 10</span></div>
+    <div class="logos">
+      <img class="logo-dl" src="img/logos/devlights.svg" alt="Devlights" width="274" height="50">
+      <span class="x">×</span>
+      <img class="logo-aws" src="img/logos/aws.svg" alt="AWS" width="74" height="54">
+    </div>
+
+    <!-- Mini arquitectura, en el mismo lenguaje que el diagrama oficial -->
+    <svg class="capa" id="p-diagrama" viewBox="0 0 1920 1080" aria-label="Arquitectura: Supabase, Lambda, S3, EC2 con Medallion, Metabase, Streamlit y Bedrock">
+      <defs>
+        <marker id="p-punta" viewBox="-2 -4 8 8" markerWidth="10" markerHeight="10" refX="1" refY="0" orient="auto" markerUnits="userSpaceOnUse" overflow="visible"><path d="M0 -3.4 L5 0 L0 3.4 Z" fill="#000" fill-opacity=".62" stroke="#000" stroke-opacity=".62" stroke-width="2" stroke-linejoin="round" transform="scale(1.45)"/></marker>
+        <marker id="p-punta-n" viewBox="-2 -4 8 8" markerWidth="10" markerHeight="10" refX="1" refY="0" orient="auto" markerUnits="userSpaceOnUse" overflow="visible"><path d="M0 -3.4 L5 0 L0 3.4 Z" fill="#ed5700" stroke="#ed5700" stroke-width="2" stroke-linejoin="round" transform="scale(1.45)"/></marker>
+        <filter id="tinte-bronze" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".35 0 0 0 .65  0 .647 0 0 .353  0 0 .835 0 .165  0 0 0 1 0"/></filter>
+        <filter id="tinte-silver" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".45 0 0 0 .55  0 .43 0 0 .57  0 0 .41 0 .59  0 0 0 1 0"/></filter>
+        <filter id="tinte-gold" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".21 0 0 0 .79  0 .365 0 0 .635  0 0 .847 0 .153  0 0 0 1 0"/></filter>
+        <radialGradient id="p-halo-gold"><stop offset="0" stop-color="#f2d64b" stop-opacity=".75"/><stop offset="1" stop-color="#f2d64b" stop-opacity="0"/></radialGradient>
+      </defs>
+
+      <!-- Frontera Supabase / AWS -->
+      <g class="pd-frontera">
+        <path class="pd-frontera-l" d="M1004 132 C 990 210, 984 300, 998 384" fill="none" stroke="#156441" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="0.1 9"/>
+        <text x="984" y="152" text-anchor="end" font-size="19" fill="#085429">Supabase · OLTP DB</text>
+        <text x="1024" y="152" font-size="19" fill="#542508">AWS Cloud · us-east-2</text>
+      </g>
+
+      <!-- Contenedores -->
+      <g class="pd-sg">
+        <rect x="812" y="392" width="918" height="560" rx="30" fill="#e45e00" fill-opacity=".04" stroke="#e45e00" stroke-width="2" pathLength="1"/>
+        <text x="1716" y="382" text-anchor="end" font-size="15" font-style="italic" fill="#b8470a">Security Group · HTTPS only</text>
+      </g>
+      <g class="pd-monitor" fill="#231f20"><rect x="1258" y="712" width="44" height="64"/><rect x="1160" y="774" width="240" height="22" rx="11"/></g>
+      <rect class="pd-ec2" x="840" y="412" width="880" height="300" rx="26" fill="#e6cab1" stroke="#4d4444" stroke-width="3" pathLength="1"/>
+      <text class="pd-ec2-t" x="1280" y="449" text-anchor="middle" font-size="21" fill="#231b16">EC2 - Docker Compose</text>
+      <rect class="pd-medallion" x="870" y="482" width="820" height="200" rx="56" fill="none" stroke="#000" stroke-opacity=".7" stroke-width="3" pathLength="1"/>
+      <rect class="pd-olist" x="770" y="190" width="190" height="156" rx="40" fill="none" stroke="#000" stroke-opacity=".7" stroke-width="3" pathLength="1"/>
+      <rect class="pd-portal" x="1290" y="808" width="410" height="134" rx="26" fill="#fff" fill-opacity=".22" stroke="#4d4444" stroke-opacity=".75" stroke-width="2.5" pathLength="1"/>
+
+      <!-- Flechas -->
+      <g class="pd-flechas" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path class="pd-f" data-o="1" d="M962 268 H1080" stroke="#000" stroke-opacity=".6" marker-end="url(#p-punta)"/>
+        <path class="pd-f" data-o="2" d="M1180 268 H1322" stroke="#000" stroke-opacity=".6" marker-end="url(#p-punta)"/>
+        <path class="pd-f" data-o="3" d="M1370 356 V404" stroke="#000" stroke-opacity=".6" marker-end="url(#p-punta)"/>
+        <path class="pd-f" data-o="4" d="M886 530 H904" stroke="#ed5700" marker-end="url(#p-punta-n)"/>
+        <path class="pd-f" data-o="5" d="M946 530 H1150" stroke="#ed5700" marker-end="url(#p-punta-n)"/>
+        <path class="pd-f" data-o="6" d="M1196 530 H1400" stroke="#ed5700" marker-end="url(#p-punta-n)"/>
+        <path class="pd-f" data-o="7" d="M1446 530 H1536" stroke="#ed5700" marker-end="url(#p-punta-n)"/>
+        <path class="pd-f" data-o="8" d="M1622 676 L1586 798" stroke="#000" stroke-opacity=".6" marker-end="url(#p-punta)"/>
+        <path class="pd-f" data-o="9" d="M1286 878 H1184" stroke="#000" stroke-opacity=".6" marker-end="url(#p-punta)"/>
+        <path class="pd-f" data-o="10" d="M1098 878 H982" stroke="#000" stroke-opacity=".6" marker-end="url(#p-punta)"/>
+        <path class="pd-f" data-o="10" d="M1704 878 H1756" stroke="#000" stroke-opacity=".6" stroke-dasharray="7 4.5" marker-end="url(#p-punta)"/>
+      </g>
+      <text class="pd-n" data-o="10" x="1040" y="866" text-anchor="middle" font-size="14" font-style="italic" fill="#231b16">HTTPS</text>
+
+      <!-- Nodos -->
+      <g text-anchor="middle" fill="#231b16">
+        <g class="pd-n" data-o="0"><text x="865" y="224" font-size="17">OLIST Transactions</text><image href="img/diagrama/postgresql-db.png" x="842" y="236" width="46" height="56"/><text x="865" y="320" font-size="16" font-style="italic">PostgreSQL</text></g>
+        <g class="pd-n" data-o="1"><text x="1130" y="208" font-size="20">Extractor</text><image href="img/diagrama/aws-lambda.png" x="1091" y="230" width="78" height="75"/><text x="1130" y="332" font-size="17" font-style="italic">AWS Lambda</text><text x="1130" y="353" font-size="17" font-style="italic">(Python)</text></g>
+        <g class="pd-n" data-o="2"><text x="1370" y="208" font-size="20">Data Lake</text><image href="img/diagrama/amazon-s3.png" x="1341" y="230" width="58" height="73"/><text x="1414" y="275" font-size="17" font-style="italic" text-anchor="start">Amazon S3</text></g>
+
+        <g class="pd-n" data-o="4"><image href="img/diagrama/script.png" x="924" y="540" width="52" height="70"/><g class="pd-badge"><circle cx="924" cy="530" r="17" fill="#e45e00"/><text x="924" y="537" font-size="17" font-weight="500" font-style="italic" fill="#fff">1</text></g><text x="950" y="648" font-size="16" font-style="italic">Load</text><text x="950" y="668" font-size="16" font-style="italic">Script</text></g>
+        <g class="pd-n" data-o="5"><image href="img/diagrama/postgres-elefante.png" x="1037" y="548" width="76" height="78" filter="url(#tinte-bronze)"/>
+          <text x="1075" y="618" font-size="21" font-weight="800" font-style="italic" fill="#df9567" stroke="#401900" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">BRONZE</text>
+          <text x="1075" y="640" font-size="16" font-weight="600" font-style="italic" fill="#df9567" stroke="#401900" stroke-width="4" paint-order="stroke" stroke-linejoin="round">Data Base</text></g>
+        <g class="pd-n" data-o="5"><image href="img/diagrama/script.png" x="1174" y="540" width="52" height="70"/><g class="pd-badge"><circle cx="1174" cy="530" r="17" fill="#e45e00"/><text x="1174" y="537" font-size="17" font-weight="500" font-style="italic" fill="#fff">2</text></g><text x="1200" y="648" font-size="16" font-style="italic">Cleaning</text><text x="1200" y="668" font-size="16" font-style="italic">Script</text></g>
+        <g class="pd-n" data-o="6"><image href="img/diagrama/postgres-elefante.png" x="1287" y="548" width="76" height="78" filter="url(#tinte-silver)"/>
+          <text x="1325" y="618" font-size="21" font-weight="800" font-style="italic" fill="#d8d5d5" stroke="#4d4444" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">SILVER</text>
+          <text x="1325" y="640" font-size="16" font-weight="600" font-style="italic" fill="#d8d5d5" stroke="#4d4444" stroke-width="4" paint-order="stroke" stroke-linejoin="round">Data Base</text></g>
+        <g class="pd-n" data-o="6"><image href="img/diagrama/script.png" x="1424" y="540" width="52" height="70"/><g class="pd-badge"><circle cx="1424" cy="530" r="17" fill="#e45e00"/><text x="1424" y="537" font-size="17" font-weight="500" font-style="italic" fill="#fff">3</text></g><text x="1450" y="648" font-size="16" font-style="italic">Transform</text><text x="1450" y="668" font-size="16" font-style="italic">Script</text></g>
+        <g class="pd-n pd-gold" data-o="7"><circle class="pd-halo" cx="1590" cy="588" r="78" fill="url(#p-halo-gold)"/><image href="img/diagrama/postgres-elefante-gold.png" x="1551" y="546" width="78" height="82" filter="url(#tinte-gold)"/>
+          <g class="pd-badge"><circle cx="1562" cy="530" r="17" fill="#e45e00"/><path d="M1554 530 l5 5 l10 -10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <text x="1590" y="618" font-size="21" font-weight="800" font-style="italic" fill="#cdc745" stroke="#6b6609" stroke-width="4.5" paint-order="stroke" stroke-linejoin="round">GOLD</text>
+          <text x="1590" y="640" font-size="16" font-weight="600" font-style="italic" fill="#cdc745" stroke="#6b6609" stroke-width="4" paint-order="stroke" stroke-linejoin="round">Data Base</text></g>
+
+        <g class="pd-n" data-o="9"><text x="935" y="838" font-size="17">Users</text><image href="img/diagrama/usuarios.png" x="903" y="846" width="64" height="64"/><text x="935" y="932" font-size="14" font-style="italic">dashboard-g10-olist.dev.ar</text></g>
+        <g class="pd-n" data-o="9"><text x="1140" y="838" font-size="17">Web Gateway</text><image href="img/diagrama/caddy.png" x="1108" y="846" width="64" height="64"/><text x="1140" y="932" font-size="15" font-style="italic">Caddy (HTTPS)</text></g>
+        <g class="pd-n" data-o="8"><text x="1390" y="838" font-size="17">BI Dashboards</text><image href="img/diagrama/metabase.png" x="1355" y="850" width="70" height="57"/><text x="1390" y="930" font-size="15" font-style="italic">Metabase</text></g>
+        <g class="pd-n" data-o="8"><text x="1600" y="838" font-size="17">Portal + AI Bot</text><image href="img/diagrama/streamlit.png" x="1568" y="846" width="64" height="64"/><text x="1600" y="930" font-size="15" font-style="italic">Streamlit</text></g>
+        <g class="pd-n" data-o="10"><text x="1800" y="838" font-size="17">AI Model</text><image href="img/diagrama/amazon-bedrock.png" x="1768" y="846" width="64" height="64"/><text x="1800" y="930" font-size="15" font-style="italic">Amazon Bedrock</text></g>
+      </g>
+      <circle class="pd-pulso" r="8" fill="#ed5700" stroke="#fff" stroke-width="3" opacity="0"/>
+      <path class="pd-ruta" data-r="0" d="M962 268 H1370 V404" fill="none"/>
+      <path class="pd-ruta" data-r="1" d="M886 530 H1562" fill="none"/>
+      <path class="pd-ruta" data-r="2" d="M1622 676 L1586 798 M1286 878 H982" fill="none"/>
+    </svg>
+
+    <h1 class="gigante titulo">Olist<span class="acento">.</span></h1>
+    <p class="bajada"><span class="linea"><span>Analytics <em>Cloud</em> Platform</span></span></p>
+    <div class="regla"></div>
+    <div class="pie mono"><span class="nombres">Ornella Cardozo · Fernanda Sosa · Agustín Meneses · Estefano Zappa · Gonzalo Acosta</span><span>01</span></div>
+  </section>
+
+  <!-- ============================================================
+       2 · LA BASE OLTP
+       ============================================================ -->
+  <section class="slide" id="s-base" data-transicion="arcos" aria-label="La base OLTP de Olist">
+    <div class="cabecera mono"><span>01 — Intro y problema</span><span>Olist Analytics Cloud Platform</span><span>02</span></div>
+    <div class="regla top"></div>
+    <svg class="arcos" viewBox="0 0 420 420" style="right:0;bottom:0;width:420px;height:420px" aria-hidden="true">
+      <circle class="arco" cx="420" cy="420" r="300" fill="#e1a16a"/><circle class="arco" cx="420" cy="420" r="230" fill="#ffad87"/><circle class="arco" cx="420" cy="420" r="160" fill="#ffe5de"/>
+    </svg>
+    <h2><span class="linea"><span>Un e-commerce brasileño</span></span><span class="linea"><span>en una base <em>OLTP</em></span></span></h2>
+    <div class="kpis">
+      <div class="kpi"><b><span class="k-num" data-v="99441">99.441</span></b><span class="mono">Pedidos · 2016 – 2018</span></div>
+      <div class="kpi"><b><small style="font-size:.5em;letter-spacing:-.02em">R$ </small><span class="k-num" data-v="15.8" data-d="1">15,8</span><small style="font-size:.6em">M</small></b><span class="mono">En ventas (GMV)</span></div>
+      <div class="kpi"><b><span class="k-num" data-v="1.57" data-d="2">1,57</span><small style="font-size:.6em">M</small></b><span class="mono">Registros en 11 tablas</span></div>
+    </div>
+    <div class="base">
+      <div class="supa"><img src="img/diagrama/supabase.png" alt="Supabase" width="74" height="76"><div><b>Supabase</b><span class="mono">PostgreSQL · OLTP</span></div></div>
+      <div class="tablas">
+        <span class="tabla">orders <small>99.441</small></span>
+        <span class="tabla">order_items <small>112.650</small></span>
+        <span class="tabla">order_payments <small>103.886</small></span>
+        <span class="tabla">order_reviews <small>105.759</small></span>
+        <span class="tabla">customers <small>99.441</small></span>
+        <span class="tabla">products <small>32.951</small></span>
+        <span class="tabla">sellers <small>3.095</small></span>
+        <span class="tabla">geolocation <small>1.000.163</small></span>
+        <span class="tabla">product_category_name_translations <small>71</small></span>
+        <span class="tabla mk">marketing_qualified_leads <small>8.000</small></span>
+        <span class="tabla mk">closed_deals <small>842</small></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       3 · EL PROBLEMA Y LA MISIÓN
+       ============================================================ -->
+  <section class="slide" id="s-problema" data-transicion="empuje" aria-label="El problema">
+    <div class="cabecera mono"><span>01 — Intro y problema</span><span>Olist Analytics Cloud Platform</span><span>03</span></div>
+    <div class="regla top"></div>
+    <h2 class="gigante"><span class="linea"><span>2017 creció. 2018 se <span class="acento">frenó</span>.</span></span></h2>
+    <svg class="capa grafico" viewBox="0 0 1920 1080" aria-label="Pedidos por mes, enero 2017 a agosto 2018"></svg>
+    <div class="mision">
+      <span class="k mono">La misión</span>
+      <h3><span class="linea"><span>Desacoplar la analítica</span></span><span class="linea"><span>de la <em>base operativa</em></span></span></h3>
+      <div class="preguntas"><span class="chip"><i></i>¿Qué los está frenando?</span><span class="chip"><i></i>¿Dónde actuar?</span></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       4 · ARQUITECTURA (cámara sobre el diagrama oficial)
+       ============================================================ -->
+  <section class="slide" id="s-arquitectura" data-transicion="arcos" aria-label="Arquitectura y ETL">
+    <div class="cabecera mono"><span>02 — Arquitectura y ETL</span><span>Olist Analytics Cloud Platform</span><span>04</span></div>
+    <div class="regla top"></div>
+    <div class="ventana">
+<!-- DIAGRAMA:INICIO (lo genera "npm run diagrama" desde diagrama/propuesta-b-completo.svg; no editar a mano) -->
+<svg id="dg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 721" font-family="Poppins, sans-serif" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Diagrama de arquitectura de Olist Analytics Cloud Platform">
+  <defs>
+    <style>#dg text { text-anchor: middle; }#dg .titulo-grande { font-weight: 400; font-style: normal; font-size: 11.72px; }#dg .titulo { font-weight: 400; font-style: normal; font-size: 9.52px; }#dg .rotulo { font-weight: 400; font-style: italic; font-size: 8.51px; }#dg .rotulo-flecha { font-weight: 400; font-style: italic; font-size: 7.5px; }#dg .numero { font-weight: 500; font-style: italic; font-size: 7.0px; }#dg .capa-titulo { font-weight: 800; font-style: italic; font-size: 8.63px; }#dg .capa-subtitulo { font-weight: 600; font-style: italic; font-size: 8.76px; }#dg .flecha { fill: none; stroke: #000000; stroke-width: 1.5; opacity: 0.6; }#dg .flecha.naranja { stroke: #ed5700; opacity: 1; }#dg .flecha.discontinua { stroke-dasharray: 4.5 1.5; }#dg .caja { fill: none; stroke: #000000; stroke-width: 1.5; opacity: 0.7; }#dg .contorno { paint-order: stroke; stroke-linejoin: round; }
+    </style>
+    <marker id="dg-punta" markerUnits="userSpaceOnUse" viewBox="-2 -4 8 8" markerWidth="8" markerHeight="8" refX="0" refY="0" orient="auto-start-reverse" overflow="visible">
+      <path d="M 0 -2.25 L 3 0 L 0 2.25 Z" fill="#000000" stroke="#000000" stroke-width="1.5" stroke-linejoin="round"/>
+    </marker>
+    <marker id="dg-punta-naranja" markerUnits="userSpaceOnUse" viewBox="-2 -4 8 8" markerWidth="8" markerHeight="8" refX="0" refY="0" orient="auto-start-reverse" overflow="visible">
+      <path d="M 0 -2.25 L 3 0 L 0 2.25 Z" fill="#ed5700" stroke="#ed5700" stroke-width="1.5" stroke-linejoin="round"/>
+    </marker>
+    <clipPath id="dg-lienzo"><rect x="0" y="0" width="768" height="721"/></clipPath>
+  </defs>
+<g id="dg-contenido">
+  <g id="dg-capa-fondo">
+    <rect id="dg-fondo-arena" x="-900" y="-700" width="2600" height="2100" fill="#c9996d"/>
+    <g id="dg-fondo-escena" transform="translate(17.97 22.15) scale(0.9196)">
+    <path id="dg-fondo-ocre" fill="#e1a16a" d="M 743.63 -106.41 L 680.58 -4.31 C 660.17 28.74 640.7 63.22 619.35 94.85 C 598 126.48 576.3 156.46 552.48 185.47 C 528.66 214.48 503.12 242.54 476.41 268.91 C 449.7 295.29 421.34 320.17 392.23 343.72 C 363.12 367.27 332.45 389.37 301.73 410.23 C 271.01 431.1 239.47 450.2 207.92 468.91 C 176.37 487.62 146.1 504.35 112.43 522.51 C 78.76 540.67 41.4 559.4 5.89 577.85 L -300 877.85 L -300 -400 L 680.58 -400 Z"/>
+    <path id="dg-fondo-salmon" fill="#ffad87" d="M 468.41 -121.02 L 427.26 -8.3 C 415.8 23.09 404 56.11 392.87 85.88 C 381.74 115.65 372.14 142.44 360.45 170.33 C 348.76 198.22 336.53 226.03 322.71 253.23 C 308.89 280.43 294.08 307.6 277.53 333.54 C 260.97 359.48 242.75 384.74 223.38 408.87 C 204.01 433 183.8 457.59 161.31 478.31 C 138.82 499.03 115.66 516.26 88.43 533.17 C 61.2 550.07 28.11 564.22 -2.05 579.74 L -300 879.74 L -300 -400 L 427.26 -400 Z"/>
+    <circle id="dg-fondo-rosa" cx="-424.67" cy="-319.83" r="779.48" fill="#ffe5de"/>
+    <circle id="dg-fondo-blanco" cx="-504.47" cy="-636.28" r="920.34" fill="#ffffff"/>
+    <path id="dg-frontera-supabase-aws" d="M -40 370 L 0.9 339.07 C 119.98 245.59 235.61 134.31 287.64 -11.43 L 305 -60" fill="none" stroke="#156441" stroke-width="2.25" stroke-dasharray="2.25 2.25" stroke-dashoffset="1.13"/>
+    </g>
+  </g>
+  <g id="dg-capa-contenedores" transform="translate(17.97 22.15) scale(0.9196)">
+    <g id="dg-security-group">
+      <rect x="300" y="243" width="414" height="331" rx="14" fill="#e45e00" fill-opacity="0.04" stroke="#e45e00" stroke-width="1.2"/>
+      <text class="rotulo-flecha" fill="#b8470a" style="text-anchor:end"><tspan x="706" y="251.3">Security Group · HTTPS only</tspan></text>
+    </g>
+    <g id="dg-monitor" fill="#231f20" stroke="#231f20" stroke-width="1.5">
+      <rect id="dg-monitor-cuello" x="505.36" y="427.04" width="16.63" height="36.3"/>
+      <path id="dg-monitor-base" d="M 461.640625 463.328125 L 565.617188 463.328125 C 566.191406 463.328125 566.757812 463.386719 567.320312 463.496094 C 567.882812 463.609375 568.429688 463.773438 568.957031 463.996094 C 569.488281 464.214844 569.992188 464.484375 570.46875 464.800781 C 570.945312 465.121094 571.386719 465.480469 571.789062 465.886719 C 572.195312 466.292969 572.558594 466.734375 572.875 467.210938 C 573.195312 467.6875 573.464844 468.191406 573.683594 468.722656 C 573.902344 469.253906 574.066406 469.796875 574.179688 470.359375 C 574.292969 470.921875 574.347656 471.492188 574.347656 472.066406 L 452.867188 472.066406 C 452.867188 471.488281 452.925781 470.921875 453.035156 470.355469 C 453.148438 469.792969 453.316406 469.242188 453.535156 468.710938 C 453.757812 468.179688 454.027344 467.675781 454.347656 467.199219 C 454.667969 466.71875 455.03125 466.277344 455.441406 465.871094 C 455.847656 465.464844 456.292969 465.105469 456.769531 464.785156 C 457.25 464.46875 457.753906 464.199219 458.289062 463.980469 C 458.820312 463.761719 459.367188 463.597656 459.933594 463.488281 C 460.496094 463.378906 461.066406 463.328125 461.640625 463.328125 Z M 461.640625 463.328125"/>
+    </g>
+    <g id="dg-caja-ec2">
+      <rect x="313.39" y="253.4" width="392.61" height="197.14" rx="11.25" fill="#e6cab1"/>
+      <rect x="314.14" y="254.15" width="391.11" height="195.64" rx="10.5" fill="none" stroke="#4d4444" stroke-width="1.5"/>
+    </g>
+    <rect id="dg-caja-medallion" class="caja" x="334.15" y="346.22" width="293.3" height="87.55" rx="23.25"/>
+    <rect id="dg-caja-portal" x="470" y="482" width="183" height="80" rx="16" fill="#ffffff" fill-opacity="0.22" stroke="#4d4444" stroke-opacity="0.75" stroke-width="1.5"/>
+    <rect id="dg-caja-olist" class="caja" x="30.67" y="119.36" width="114.07" height="87.55" rx="23.25"/>
+  </g>
+  <g id="dg-capa-flechas" transform="translate(17.97 22.15) scale(0.9196)">
+    <g id="dg-flecha-supabase-lambda">
+      <path class="flecha" d="M 79.26 207.67 V 304.37 H 93.89" marker-end="url(#dg-punta)"/>
+    </g>
+    <g id="dg-flecha-eventbridge-lambda">
+      <path class="flecha discontinua" d="M 118.91 393.5 V 364.05" marker-end="url(#dg-punta)"/>
+    </g>
+    <g id="dg-flecha-lambda-s3">
+      <path class="flecha" d="M 146.73 297.78 H 206.65" marker-end="url(#dg-punta)"/>
+    </g>
+    <g id="dg-flecha-lambda-ssm">
+      <path class="flecha discontinua" d="M 147.34 291.41 L 321.11 175.52" marker-end="url(#dg-punta)"/>
+      <text id="dg-t-load-order" class="rotulo-flecha" transform="rotate(-33.86 247.67 214.7)"><tspan x="247.5" y="217.24">Load Order</tspan></text>
+    </g>
+    <g id="dg-flecha-ssm-orchestrator">
+      <path class="flecha discontinua" d="M 352.77 208.41 V 261.28" marker-end="url(#dg-punta)"/>
+      <text id="dg-t-run-orchestrator" class="rotulo-flecha"><tspan x="403.36" y="231.63" font-size="7.53">Run Orchestrator Script</tspan></text>
+    </g>
+    <g id="dg-flecha-s3-ec2">
+      <path class="flecha" d="M 249.89 298.57 H 320.49" marker-end="url(#dg-punta)"/>
+    </g>
+    <g id="dg-flecha-gold-portal">
+      <path class="flecha" d="M 662 409 L 600 474.8" marker-end="url(#dg-punta)"/>
+    </g>
+    <g id="dg-flecha-paso-0-1">
+      <path class="flecha naranja" d="M 343.83 356.78 H 356.65" marker-end="url(#dg-punta-naranja)"/>
+    </g>
+    <g id="dg-flecha-paso-1-2">
+      <path class="flecha naranja" d="M 382.04 356.78 H 456.76" marker-end="url(#dg-punta-naranja)"/>
+    </g>
+    <g id="dg-flecha-paso-2-3">
+      <path class="flecha naranja" d="M 484.11 356.78 H 558.96" marker-end="url(#dg-punta-naranja)"/>
+    </g>
+    <g id="dg-flecha-paso-3-gold">
+      <path class="flecha naranja" d="M 584.87 356.78 H 633.35" marker-end="url(#dg-punta-naranja)"/>
+    </g>
+    <g id="dg-flecha-ec2-s3">
+      <path class="flecha" d="M 320.49 313.6 H 252.9" marker-end="url(#dg-punta)"/>
+      <text class="rotulo-flecha"><tspan x="275.5" y="309.3">Snapshots</tspan></text>
+    </g>
+    <g id="dg-flecha-ec2-sns">
+      <path class="flecha discontinua" d="M 582.7 252 V 207" marker-end="url(#dg-punta)"/>
+      <text class="rotulo-flecha" style="text-anchor:end"><tspan x="577" y="233">Notifications</tspan></text>
+    </g>
+    <g id="dg-flecha-portal-caddy">
+      <path class="flecha" d="M 466 520.56 H 407.3" marker-end="url(#dg-punta)"/>
+    </g>
+    <g id="dg-flecha-caddy-users">
+      <path class="flecha" d="M 356.5 520.56 H 202.5" marker-end="url(#dg-punta)"/>
+      <text class="rotulo-flecha"><tspan x="279" y="515">HTTPS</tspan></text>
+    </g>
+    <g id="dg-flecha-portal-bedrock">
+      <path class="flecha discontinua" d="M 630.5 520.56 H 718.5" marker-end="url(#dg-punta)"/>
+    </g>
+    <g id="dg-flecha-bedrock-cloudwatch">
+      <path class="flecha discontinua" d="M 745 487 V 216" marker-end="url(#dg-punta)"/>
+      <text class="rotulo-flecha" transform="rotate(-90 757 352)"><tspan x="757" y="352">Logs</tspan></text>
+    </g>
+  </g>
+  <g id="dg-capa-nodos" transform="translate(17.97 22.15) scale(0.9196)">
+    <g id="dg-nodo-supabase">
+      <image id="dg-icono-supabase" href="img/diagrama/supabase.png" x="61" y="15" width="55.38" height="56.88"/>
+      <text id="dg-t-supabase" class="titulo-grande" fill="#085429">
+        <tspan x="89.91" y="86.7" font-size="11.88">Supabase · us-east-2</tspan>
+        <tspan x="88.34" y="102.97" font-size="11.83">OLTP DB</tspan>
+      </text>
+    </g>
+    <g id="dg-nodo-aws">
+      <image id="dg-icono-aws" href="img/diagrama/aws-logo.png" x="484" y="24.38" width="73.62" height="43.62"/>
+      <text id="dg-t-aws" class="titulo-grande" fill="#542508">
+        <tspan x="520.3" y="86.96">AWS Cloud · us-east-2</tspan>
+        <tspan x="518.72" y="103.01" font-size="11.64">OLAP Model</tspan>
+      </text>
+    </g>
+    <g id="dg-nodo-olist">
+      <text id="dg-t-olist" class="titulo"><tspan x="90.22" y="135.25">OLIST Transactions</tspan></text>
+      <image id="dg-icono-postgresql-oltp" href="img/diagrama/postgresql-db.png" x="73.12" y="143.38" width="29.88" height="36.12"/>
+      <text id="dg-t-postgresql" class="rotulo"><tspan x="90.29" y="192.71">PostgreSQL</tspan></text>
+    </g>
+    <g id="dg-nodo-lambda">
+      <text id="dg-t-lambda-titulo" class="titulo"><tspan x="121.36" y="272.99">Extractor</tspan></text>
+      <image id="dg-icono-lambda" href="img/diagrama/aws-lambda.png" x="100" y="279.62" width="39.5" height="38"/>
+      <text id="dg-t-lambda" class="rotulo">
+        <tspan x="120.17" y="326.51" font-size="8.56">AWS</tspan>
+        <tspan x="120.19" y="338" font-size="8.55">Lambda</tspan>
+        <tspan x="118.92" y="349.42">(Python)</tspan>
+      </text>
+    </g>
+    <g id="dg-nodo-eventbridge">
+      <image id="dg-icono-eventbridge" href="img/diagrama/eventbridge.png" x="100" y="398" width="38.38" height="38.38"/>
+      <text id="dg-t-eb" class="titulo">
+        <tspan x="120.19" y="446.8" font-size="9.56">EventBridge</tspan>
+        <tspan x="118.91" y="459.43">Scheduler</tspan>
+      </text>
+      <text id="dg-t-eb-3" class="rotulo"><tspan x="118.93" y="470.15" font-size="8.59">(Daily)</tspan></text>
+    </g>
+    <g id="dg-nodo-s3">
+      <text id="dg-t-s3-titulo" class="titulo"><tspan x="229.78" y="273.05">Data Lake</tspan></text>
+      <image id="dg-icono-s3" href="img/diagrama/amazon-s3.png" x="215" y="279.25" width="29.38" height="36.75"/>
+      <text id="dg-t-s3" class="rotulo"><tspan x="229.83" y="324.4">Amazon S3</tspan></text>
+    </g>
+    <g id="dg-nodo-ssm">
+      <text id="dg-t-ssm-titulo" class="titulo"><tspan x="354" y="137.97">Trigger + Load</tspan></text>
+      <image id="dg-icono-ssm" href="img/diagrama/aws-ssm.png" x="334.75" y="143.25" width="38.25" height="38.75"/>
+      <text id="dg-t-ssm" class="rotulo">
+        <tspan x="355.23" y="191.4">AWS Systems</tspan>
+        <tspan x="353.98" y="202.74">Manager</tspan>
+      </text>
+    </g>
+    <g id="dg-nodo-sns">
+      <text id="dg-t-sns-titulo" class="titulo"><tspan x="582.74" y="143.9">Success / Error Message</tspan></text>
+      <image id="dg-icono-sns" href="img/diagrama/amazon-sns.png" x="562.75" y="149.25" width="39.88" height="39.88"/>
+      <text id="dg-t-sns" class="rotulo"><tspan x="584.46" y="198.51">Amazon SNS (Email)</tspan></text>
+    </g>
+    <g id="dg-nodo-ec2">
+      <text id="dg-t-ec2" class="titulo"><tspan x="505.75" y="269.21">EC2 - Docker Compose</tspan></text>
+    </g>
+    <g id="dg-nodo-orchestrator">
+      <image id="dg-icono-orchestrator" href="img/diagrama/script.png" x="336" y="271" width="29.75" height="40.38"/>
+      <circle class="paso" cx="334.39" cy="270.57" r="9.62" fill="#e45e00"/>
+      <text id="dg-t-num-0" class="numero" fill="#ffffff"><tspan x="334.27" y="273.3" font-size="7.84">0</tspan></text>
+      <text id="dg-t-orch" class="rotulo">
+        <tspan x="353.98" y="321.19" font-size="8.55">Orchestrator</tspan>
+        <tspan x="352.72" y="332.5">Script</tspan>
+      </text>
+    </g>
+    <g id="dg-nodo-load">
+      <image id="dg-icono-load" href="img/diagrama/script.png" x="371.88" y="362.5" width="29.88" height="40.5"/>
+      <circle class="paso" cx="370.28" cy="362.3" r="9.62" fill="#e45e00"/>
+      <text id="dg-t-num-1" class="numero" fill="#ffffff"><tspan x="369.85" y="364.94" font-size="6.91">1</tspan></text>
+      <text id="dg-t-load" class="rotulo">
+        <tspan x="388.22" y="413.92">Load</tspan>
+        <tspan x="386.95" y="425.21">Script</tspan>
+      </text>
+    </g>
+    <g id="dg-nodo-bronze">
+      <image id="dg-icono-bronze" href="img/diagrama/postgres-elefante.png" x="411" y="363" width="39" height="40" opacity="0.7"/>
+      <text id="dg-t-bronze-1" class="capa-titulo contorno" fill="#df9567" stroke="#401900" stroke-width="1.93"><tspan x="436.11" y="389.13" font-size="8.56">BRONZE</tspan></text>
+      <text id="dg-t-bronze-2" class="capa-subtitulo contorno" fill="#df9567" stroke="#401900" stroke-width="1.91"><tspan x="436.18" y="400.85" font-size="8.81">Data Base</tspan></text>
+    </g>
+    <g id="dg-nodo-cleaning">
+      <image id="dg-icono-cleaning" href="img/diagrama/script.png" x="472.75" y="364.25" width="29.75" height="40.62"/>
+      <circle class="paso" cx="471.1" cy="364.14" r="9.62" fill="#e45e00"/>
+      <text id="dg-t-num-2" class="numero" fill="#ffffff"><tspan x="471.06" y="366.6" font-size="6.89">2</tspan></text>
+      <text id="dg-t-cleaning" class="rotulo">
+        <tspan x="488.28" y="414.03" font-size="8.56">Cleaning</tspan>
+        <tspan x="487.05" y="425.21">Script</tspan>
+      </text>
+    </g>
+    <g id="dg-nodo-silver">
+      <image id="dg-icono-silver" href="img/diagrama/postgres-elefante.png" x="514" y="365" width="38.75" height="40" opacity="0.7"/>
+      <text id="dg-t-silver-1" class="capa-titulo contorno" fill="#d8d5d5" stroke="#4d4444" stroke-width="1.95"><tspan x="536.88" y="389.27" font-size="8.5">SILVER</tspan></text>
+      <text id="dg-t-silver-2" class="capa-subtitulo contorno" fill="#d8d5d5" stroke="#4d4444" stroke-width="1.9"><tspan x="536.95" y="400.98" font-size="8.81">Data Base</tspan></text>
+    </g>
+    <g id="dg-nodo-transform">
+      <image id="dg-icono-transform" href="img/diagrama/script.png" x="575.88" y="364.25" width="29.88" height="40.62"/>
+      <circle class="paso" cx="574.28" cy="364.14" r="9.62" fill="#e45e00"/>
+      <text id="dg-t-num-3" class="numero" fill="#ffffff"><tspan x="574.23" y="366.82" font-size="7.5">3</tspan></text>
+      <text id="dg-t-transform" class="rotulo">
+        <tspan x="589.2" y="413.87">Transform</tspan>
+        <tspan x="587.9" y="425.21">Script</tspan>
+      </text>
+    </g>
+    <g id="dg-nodo-gold">
+      <image id="dg-icono-gold" href="img/diagrama/postgres-elefante-gold.png" x="646.38" y="363.38" width="38.62" height="40.5" opacity="0.7"/>
+      <circle class="paso" cx="653.29" cy="362.78" r="9.62" fill="#e45e00"/>
+      <path id="dg-gold-check" fill="#ffffff" d="M 657.070312 359.402344 L 656.171875 358.503906 L 652.148438 362.53125 L 653.046875 363.429688 Z M 659.765625 358.503906 L 653.042969 365.222656 L 650.394531 362.578125 L 649.496094 363.476562 L 653.042969 367.019531 L 660.664062 359.402344 Z M 645.90625 363.476562 L 649.453125 367.019531 L 650.351562 366.121094 L 646.804688 362.578125 Z M 645.90625 363.476562"/>
+      <text id="dg-t-gold-1" class="capa-titulo contorno" fill="#cdc745" stroke="#6b6609" stroke-width="1.76"><tspan x="668.43" y="387.42" font-size="8.68">GOLD</tspan></text>
+      <text id="dg-t-gold-2" class="capa-subtitulo contorno" fill="#cdc745" stroke="#6b6609" stroke-width="1.9"><tspan x="669.39" y="399.15" font-size="8.81">Data Base</tspan></text>
+    </g>
+    <g id="dg-nodo-metabase">
+      <text class="titulo"><tspan x="515" y="498.31">BI Dashboards</tspan></text>
+      <image href="img/diagrama/metabase.png" x="496.06" y="505.5" width="37.88" height="30.62"/>
+      <text class="rotulo"><tspan x="515" y="549.13">Metabase</tspan></text>
+    </g>
+    <g id="dg-nodo-portal">
+      <text class="titulo"><tspan x="607" y="497.7">Portal + AI Bot</tspan></text>
+      <image href="img/diagrama/streamlit.png" x="587.69" y="501.12" width="38.62" height="38.62"/>
+      <text class="rotulo"><tspan x="607" y="550.85">Streamlit</tspan></text>
+    </g>
+    <g id="dg-nodo-bedrock">
+      <text class="titulo"><tspan x="745" y="497.7">AI Model</tspan></text>
+      <image href="img/diagrama/amazon-bedrock.png" x="725.69" y="501.12" width="38.62" height="38.62"/>
+      <text class="rotulo"><tspan x="745" y="550.85">Amazon</tspan><tspan x="745" y="561.05">Bedrock</tspan></text>
+    </g>
+    <g id="dg-nodo-caddy">
+      <text class="titulo"><tspan x="380" y="497.7">Web Gateway</tspan></text>
+      <image href="img/diagrama/caddy.png" x="360.69" y="501.12" width="38.62" height="38.62"/>
+      <text class="rotulo"><tspan x="380" y="550.85">Caddy (HTTPS)</tspan></text>
+    </g>
+    <g id="dg-nodo-users">
+      <text class="titulo"><tspan x="176" y="497.7">Users</tspan></text>
+      <image href="img/diagrama/usuarios.png" x="156.69" y="501.12" width="38.62" height="38.62"/>
+      <text class="rotulo-flecha"><tspan x="176" y="550.85">dashboard-g10-olist.dev.ar</tspan></text>
+    </g>
+    <g id="dg-nodo-cloudwatch">
+      <text class="titulo"><tspan x="745" y="143.9">Monitoring</tspan></text>
+      <image href="img/diagrama/aws-cloudwatch.png" x="725.69" y="149.25" width="38.62" height="38.62"/>
+      <text class="rotulo"><tspan x="745" y="198.5">Amazon</tspan><tspan x="745" y="208.7">CloudWatch</tspan></text>
+    </g>
+  </g>
+  <g id="dg-capa-deployment">
+    <rect x="40" y="568.6" width="688" height="126" rx="20" fill="#ffffff" fill-opacity="0.32" stroke="#4d4444" stroke-opacity="0.7" stroke-width="1.5"/>
+    <text class="titulo" style="text-anchor:start"><tspan x="60" y="590.6">Deployment · CI/CD</tspan></text>
+    <g id="dg-nodo-dev">
+      <text class="titulo"><tspan x="114" y="616.9">Team</tspan></text>
+      <image href="img/diagrama/developer.png" x="94.69" y="620.6" width="38.62" height="38.62"/>
+      <text class="rotulo"><tspan x="114" y="670.3">Git</tspan></text>
+    </g>
+    <g id="dg-nodo-github">
+      <text class="titulo"><tspan x="244" y="616.9">Repository</tspan></text>
+      <image href="img/diagrama/github.png" x="224.69" y="620.6" width="38.62" height="38.62"/>
+      <text class="rotulo"><tspan x="244" y="670.3">GitHub</tspan></text>
+    </g>
+    <g id="dg-nodo-actions">
+      <text class="titulo"><tspan x="374" y="616.9">Tests + Deploy</tspan></text>
+      <image href="img/diagrama/github-actions.png" x="354.69" y="620.6" width="38.62" height="38.62"/>
+      <text class="rotulo"><tspan x="374" y="670.3">GitHub Actions</tspan></text>
+    </g>
+    <g id="dg-flecha-dev-github">
+      <path class="flecha" d="M 140 640.0 H 214" marker-end="url(#dg-punta)"/>
+      <text class="rotulo-flecha"><tspan x="177" y="634.6">Push</tspan></text>
+    </g>
+    <g id="dg-flecha-github-actions">
+      <path class="flecha" d="M 270 640.0 H 344" marker-end="url(#dg-punta)"/>
+      <text class="rotulo-flecha"><tspan x="307" y="634.6">Trigger</tspan></text>
+    </g>
+    <g id="dg-flecha-actions-ec2">
+      <path class="flecha discontinua" d="M 400 640.0 H 496.2 V 555.1" marker-end="url(#dg-punta)"/>
+      <text class="rotulo-flecha" style="text-anchor:start"><tspan x="504.2" y="590.6">Deploy via Systems Manager</tspan></text>
+    </g>
+  </g>
+</g>
+</svg>
+<!-- DIAGRAMA:FIN -->
+    </div>
+    <div class="nota" aria-live="polite">
+      <span class="linea-n"><span class="n">00</span></span>
+      <h3><span class="linea"><span class="titulo-n">Plataforma end-to-end</span></span></h3>
+      <p class="texto-n"></p>
+      <div class="chips"></div>
+    </div>
+    <div class="mapa">
+      <svg viewBox="-40 -20 848 761" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <image href="img/mapa-diagrama.jpg" x="0" y="0" width="768" height="721"/>
+        <rect id="mapa-vista" x="0" y="0" width="768" height="721" rx="6" fill="#ed5700" fill-opacity=".1" stroke="#ed5700" stroke-width="5"/>
+      </svg>
+      <span class="et mono">Mapa</span>
+    </div>
+
+    <!-- Al entrar en Gold: del esquema OLTP a la constelación -->
+    <div id="constelacion">
+      <svg class="estrellas" viewBox="0 0 1920 1080" aria-hidden="true"><g class="cielo"></g><g class="lazos" fill="none"></g></svg>
+      <div class="cab">
+        <h3>Gold <span class="sub-c">esquema OLTP</span></h3>
+        <div class="leyenda mono"><span class="ley-1">11 tablas operativas</span><span class="ley-2"><b>✦</b> enriquecimientos</span></div>
+      </div>
+      <div class="tablas-c"></div>
+      <div class="pie mono"><span class="pie-1">Constelación Kimball · 2 hechos · 6 dimensiones · 9 relaciones</span><span>Capa Gold · PostgreSQL</span></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       5 · DEMO EN VIVO
+       ============================================================ -->
+  <section class="slide" id="s-demo" data-transicion="arcos" aria-label="Demo en vivo">
+    <svg class="arcos" viewBox="0 0 520 520" style="left:0;bottom:0;width:520px;height:520px" aria-hidden="true">
+      <circle class="arco" cx="0" cy="520" r="420" fill="#e1a16a"/><circle class="arco" cx="0" cy="520" r="330" fill="#ffad87"/><circle class="arco" cx="0" cy="520" r="240" fill="#ffe5de"/>
+    </svg>
+    <div class="cabecera mono"><span>03 — Dashboard en vivo · 04 — Asistente IA</span><span>Olist Analytics Cloud Platform</span><span>05</span></div>
+    <div class="regla top"></div>
+    <span class="k mono">Ahora, el sistema real</span>
+    <h2 class="gigante titulo"><span class="linea"><span>Ahora,</span></span><span class="linea"><span>en vivo<span class="acento">.</span></span></span></h2>
+    <div class="qr"><img src="img/qr-dashboard.svg" alt="Código QR a dashboard-g10-olist.dev.ar" width="150" height="150"><div><b>dashboard-g10-olist.dev.ar</b><span class="mono">Metabase · Portal Streamlit · Asistente IA</span></div></div>
+    <div class="navegador">
+      <div class="barra"><i></i><i></i><i></i><div class="url"><span class="url-t">dashboard-g10-olist.dev.ar</span><span class="cur"></span></div></div>
+      <svg class="pagina" viewBox="0 0 800 474" aria-hidden="true">
+        <g class="pg">
+          <rect x="28" y="26" width="220" height="18" rx="9" fill="#231b16" opacity=".85"/>
+          <rect x="28" y="56" width="140" height="10" rx="5" fill="#8a7768" opacity=".6"/>
+          <g class="kp"><rect x="28" y="92" width="232" height="92" rx="14" fill="#f3e6d6" stroke="#231b16" stroke-width="2"/><rect x="48" y="112" width="70" height="10" rx="5" fill="#8a7768"/><rect x="48" y="136" width="130" height="26" rx="8" fill="#ed5700"/></g>
+          <g class="kp"><rect x="284" y="92" width="232" height="92" rx="14" fill="#f3e6d6" stroke="#231b16" stroke-width="2"/><rect x="304" y="112" width="70" height="10" rx="5" fill="#8a7768"/><rect x="304" y="136" width="110" height="26" rx="8" fill="#231b16"/></g>
+          <g class="kp"><rect x="540" y="92" width="232" height="92" rx="14" fill="#f3e6d6" stroke="#231b16" stroke-width="2"/><rect x="560" y="112" width="70" height="10" rx="5" fill="#8a7768"/><rect x="560" y="136" width="150" height="26" rx="8" fill="#231b16"/></g>
+          <rect x="28" y="208" width="488" height="240" rx="14" fill="#f3e6d6" stroke="#231b16" stroke-width="2"/>
+          <g class="barras" fill="#e1a16a"></g>
+          <rect x="540" y="208" width="232" height="240" rx="14" fill="#231b16"/>
+          <g class="chat"><rect x="560" y="232" width="150" height="34" rx="12" fill="#f3e6d6" opacity=".9"/><rect x="600" y="278" width="152" height="34" rx="12" fill="#ed5700"/><rect x="560" y="324" width="172" height="54" rx="12" fill="#f3e6d6" opacity=".9"/><rect x="560" y="400" width="192" height="28" rx="14" fill="none" stroke="#f3e6d6" stroke-opacity=".5" stroke-width="2"/></g>
+        </g>
+      </svg>
+    </div>
+    <div class="siguen">
+      <div><small class="mono">03</small>Dashboard en Metabase</div>
+      <div><small class="mono">04</small>Asistente IA con Amazon Bedrock</div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       6 · GRACIAS
+       ============================================================ -->
+  <section class="slide" id="s-gracias" data-transicion="empuje" aria-label="Gracias">
+    <svg class="arcos" viewBox="0 0 640 640" style="right:0;top:0;width:640px;height:640px" aria-hidden="true">
+      <circle class="arco" cx="640" cy="0" r="560" fill="#e1a16a"/><circle class="arco" cx="640" cy="0" r="440" fill="#ffad87"/><circle class="arco" cx="640" cy="0" r="320" fill="#ffe5de"/>
+    </svg>
+    <h2 class="gigante titulo">Gracias<span class="acento">.</span></h2>
+    <div class="preg">¿Preguntas?</div>
+    <ul class="equipo">
+      <li><span>Ornella Cardozo</span><small class="mono">Grupo 10</small></li>
+      <li><span>Fernanda Sosa</span><small class="mono">Grupo 10</small></li>
+      <li><span>Agustín Meneses</span><small class="mono">Grupo 10</small></li>
+      <li><span>Estefano Zappa</span><small class="mono">Grupo 10</small></li>
+      <li><span>Gonzalo Acosta</span><small class="mono">Grupo 10</small></li>
+    </ul>
+    <div class="logos"><img src="img/logos/devlights.svg" alt="Devlights" width="274" height="50"><span class="x">×</span><img src="img/logos/aws.svg" alt="AWS" width="74" height="54"></div>
+    <div class="enlace mono">Bootcamp 5.0 — Data &amp; Cloud · Olist Analytics Cloud Platform</div>
+  </section>
+
+  <!-- Transición de arcos: las franjas del diagrama crecen desde la esquina -->
+  <svg id="cortina" class="capa" viewBox="0 0 1920 1080" aria-hidden="true" style="visibility:hidden">
+    <circle r="0" cx="0" cy="0" fill="#ffe5de"/><circle r="0" cx="0" cy="0" fill="#ffad87"/><circle r="0" cx="0" cy="0" fill="#e1a16a"/><circle r="0" cx="0" cy="0" fill="#f3e6d6"/>
+  </svg>
+  <div id="progreso"><i></i></div>
+</div>
+</div>
+
+<!-- Panel del orador (tecla N) -->
+<aside id="notas" aria-label="Notas del orador">
+  <div class="fila"><span class="donde"></span><span class="reloj">0:00</span></div>
+  <h4></h4>
+  <span class="quien"></span>
+  <div class="texto"></div>
+  <div class="sig"></div>
+</aside>
+<div id="ayuda" role="dialog" aria-label="Atajos de teclado">
+  <div><kbd>→</kbd><kbd>Espacio</kbd><kbd>Clic</kbd> Siguiente (si algo se está animando, lo completa)</div>
+  <div><kbd>←</kbd><kbd>Clic derecho</kbd> Anterior</div>
+  <div><kbd>F</kbd> Pantalla completa · <kbd>N</kbd> Notas y reloj · <kbd>R</kbd> Reinicia el reloj</div>
+  <div><kbd>B</kbd> Pantalla en negro · <kbd>1</kbd>…<kbd>6</kbd> Ir a una diapositiva · <kbd>Inicio</kbd><kbd>Fin</kbd></div>
+  <div><kbd>H</kbd> Muestra u oculta esta ayuda</div>
+</div>
+<div id="negro"></div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/MotionPathPlugin.min.js"></script>
+<script src="js/motor.js"></script>
+<script src="js/slides/portada.js"></script>
+<script src="js/slides/base.js"></script>
+<script src="js/slides/problema.js"></script>
+<script src="js/slides/arquitectura.js"></script>
+<script src="js/slides/demo.js"></script>
+<script src="js/slides/gracias.js"></script>
+<script>
+  gsap.registerPlugin(MotionPathPlugin);
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => P.arrancar());
+</script>
+</body>
+</html>
