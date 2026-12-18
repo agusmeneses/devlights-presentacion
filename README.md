@@ -4,7 +4,8 @@ Presentación del trabajo final del **Bootcamp 5.0 Data & Cloud (Devlights × AW
 Es una página web con animaciones (GSAP) que funciona online, offline y abriendo el archivo con doble clic.
 
 - **Verla online:** <https://devlights-presentacion.prisma-dev.workers.dev>
-- **Proyecto:** [extefano/tpi-bootcamp-devlight-5.0](https://github.com/extefano/tpi-bootcamp-devlight-5.0)
+- **Repositorio de la presentación:** [agusmeneses/devlights-presentacion](https://github.com/agusmeneses/devlights-presentacion)
+- **Proyecto principal:** [extefano/tpi-bootcamp-devlight-5.0](https://github.com/extefano/tpi-bootcamp-devlight-5.0)
 
 ## Presentar
 
