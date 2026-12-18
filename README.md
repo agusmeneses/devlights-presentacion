@@ -64,7 +64,7 @@ El minimapa usa la exportación PNG (`web/img/mapa-diagrama.jpg`); conviene rege
 
 ## Publicar
 
-**Automático:** cada push a `main` se publica solo en Cloudflare (Workers Builds). En 1 o 2 minutos el link muestra la versión nueva.
+**Automático:** cada push a `main` dispara el workflow de **GitHub Actions** (`.github/workflows/publicar.yml`) y actualiza sola la versión online en Cloudflare Workers en ~30 segundos. Podés ver el estado en la pestaña **Actions** del repo.
 
 **Manual** (solo si hace falta):
 
@@ -88,6 +88,7 @@ web/                     lo que se publica
   vendor/                GSAP 3.12.5 (local, funciona sin internet)
 diagrama/                SVG oficial de la arquitectura (fuente)
 scripts/                 insertar-diagrama.mjs · fuentes.mjs · servir.mjs
+.github/workflows/       deploy automático a Cloudflare en cada push a main
 wrangler.jsonc           configuración de Cloudflare Workers
 ```
 
