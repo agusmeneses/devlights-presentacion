@@ -91,9 +91,9 @@ body.sin-cursor,body.sin-cursor *{cursor:none!important}
 /* ---------- Arquitectura (cámara sobre el diagrama oficial) ---------- */
 #s-arquitectura .ventana{position:absolute;left:96px;top:136px;width:1200px;height:860px;border-radius:34px;overflow:hidden;background:var(--arena);box-shadow:0 0 0 2.5px var(--tinta),0 30px 70px -30px rgba(60,30,10,.45)}
 #s-arquitectura #dg{position:absolute;inset:0;width:100%;height:100%;display:block}
-#dg .dg-dim{transition:opacity .7s cubic-bezier(.2,.7,.2,1),filter .7s}
+#dg .dg-dim{transition:opacity .5s cubic-bezier(.2,.7,.2,1),filter .5s}
 #dg .apagado{opacity:.14;filter:grayscale(1)}
-#dg .flujo-dg{fill:none;stroke-linecap:round;stroke-dasharray:.1 5.4;animation:flujo-dg .55s linear infinite;pointer-events:none}
+#dg .flujo-dg{fill:none;stroke-linecap:round;stroke-dasharray:.1 5.4;animation:flujo-dg .39s linear infinite;pointer-events:none}
 @keyframes flujo-dg{to{stroke-dashoffset:-11}}
 #s-arquitectura .nota{position:absolute;left:1350px;width:474px;top:150px;height:420px}
 #s-arquitectura .nota .n{font-weight:800;font-style:italic;font-size:150px;line-height:.9;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:2.5px var(--aws);display:block}
@@ -119,7 +119,23 @@ body.sin-cursor,body.sin-cursor *{cursor:none!important}
 #constelacion .tabla-c .h{font-size:15px;letter-spacing:.06em;font-weight:500;color:var(--papel);display:flex;justify-content:space-between;gap:14px;padding-bottom:9px;margin-bottom:9px;border-bottom:1px solid rgba(243,230,214,.18);white-space:nowrap}
 #constelacion .tabla-c .h small{color:#a8968a;font-weight:400}
 #constelacion .tabla-c .c{line-height:1.75;white-space:nowrap;color:#c9b8a8}
-#constelacion .tabla-c.oltp{border-style:dashed;border-color:rgba(243,230,214,.35)}
+/* Esquema OLTP: todavía estamos "de día", en el papel del resto de la presentación */
+#constelacion{background:var(--papel)}
+#constelacion .noche{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,#241a14 0%,var(--noche) 70%);opacity:0}
+#constelacion .arcos-c,#constelacion .nucleo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#constelacion .nucleo{z-index:2}
+#constelacion .nucleo .estrella-n{visibility:hidden}
+#constelacion .cielo{opacity:0}
+#constelacion .cab h3,#constelacion .cab h3 span,#constelacion .cab .leyenda,#constelacion .cab .leyenda b,#constelacion .pie{transition:color .5s}
+#constelacion.dia .cab h3{color:#a08c10;text-shadow:none}
+#constelacion.dia .cab h3 span{color:var(--tinta)}
+#constelacion.dia .cab .leyenda,#constelacion.dia .pie{color:var(--tinta-2)}
+#constelacion.dia .cab .leyenda b{color:var(--aws)}
+#constelacion .tabla-c.oltp{background:var(--papel-claro);border:1.5px solid var(--tinta);color:var(--tinta-2);box-shadow:0 18px 34px -22px rgba(60,30,10,.55)}
+#constelacion .tabla-c.oltp .h{color:var(--tinta);border-bottom-color:rgba(35,27,22,.22)}
+#constelacion .tabla-c.oltp .h small{color:var(--aws-oscuro)}
+#constelacion .tabla-c.oltp .c{color:var(--tinta-2)}
+#constelacion .tabla-c.oltp .h + .c{color:var(--tinta);font-weight:500}
 #constelacion .tabla-c.hecho{border-color:rgba(242,214,75,.75);background:#2a2015;box-shadow:0 0 0 1px rgba(242,214,75,.2),0 0 60px -10px rgba(242,214,75,.35),0 20px 50px -20px #000}
 #constelacion .tabla-c.hecho .h{color:var(--gold-brillo)}
 #constelacion .tabla-c.dim .h{color:#f6d9b8}
@@ -135,7 +151,7 @@ body.sin-cursor,body.sin-cursor *{cursor:none!important}
 #s-demo .barra{height:64px;border-bottom:2px solid var(--tinta);display:flex;align-items:center;gap:12px;padding:0 22px}
 #s-demo .barra i{width:14px;height:14px;border-radius:50%;border:2px solid var(--tinta);display:block}
 #s-demo .url{margin-left:14px;flex:1;height:38px;border-radius:999px;background:var(--papel);display:flex;align-items:center;padding:0 18px;gap:10px;font-family:var(--mono);font-size:17px;color:var(--tinta)}
-#s-demo .url .cur{width:2px;height:22px;background:var(--aws);display:inline-block;animation:parpadeo 1s steps(1) infinite}
+#s-demo .url .cur{width:2px;height:22px;background:var(--aws);display:inline-block;animation:parpadeo .71s steps(1) infinite}
 @keyframes parpadeo{50%{opacity:0}}
 #s-demo .pagina{position:absolute;left:0;right:0;top:66px;bottom:0;padding:28px}
 #s-demo .qr{position:absolute;left:100px;top:760px;display:flex;align-items:center;gap:28px}
@@ -180,5 +196,5 @@ body.con-ayuda #ayuda{display:block}
 body.en-negro #negro{display:block}
 
 @media (prefers-reduced-motion: reduce){
-  #dg .flujo-dg{animation-duration:2s}
+  #dg .flujo-dg{animation-duration:1.43s}
 }

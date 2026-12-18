@@ -19,7 +19,7 @@ P.slide({
       const f = p.cloneNode(); f.removeAttribute('marker-end'); f.removeAttribute('mask'); f.removeAttribute('stroke-dasharray');
       f.setAttribute('class', 'pd-flujo'); f.setAttribute('stroke', p.getAttribute('stroke') === '#ed5700' ? '#fff' : '#ed5700');
       f.setAttribute('stroke-width', '3.4'); f.setAttribute('stroke-opacity', '1');
-      f.style.cssText = 'stroke-dasharray:.1 12;stroke-linecap:round;animation:flujo-p .7s linear infinite;opacity:0';
+      f.style.cssText = 'stroke-dasharray:.1 12;stroke-linecap:round;animation:flujo-p .5s linear infinite;opacity:0';
       p.after(f); return f;
     });
     const st = document.createElement('style');

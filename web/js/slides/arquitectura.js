@@ -284,7 +284,7 @@
       };
       const tOltp = OLTP.map(t => ({ ...t, el: tarjeta(t, 'oltp') }));
       const tGold = GOLD.map(t => ({ ...t, el: tarjeta(t, t.tipo) }));
-      tOltp.forEach((t, i) => gsap.set(t.el, { rotation: [-2.5, 1.8, -1.2, 2.6, 1.4, -2.2, 2.1, -1.6, 1.1, -2.8, 2.4][i] }));
+      tOltp.forEach((t, i) => { t.rot = [-2.5, 1.8, -1.2, 2.6, 1.4, -2.2, 2.1, -1.6, 1.1, -2.8, 2.4][i]; gsap.set(t.el, { rotation: t.rot }); });
       const centro = id => GOLD.find(t => t.id === id);
       lazosG.innerHTML = LAZOS.map(([a, b]) => {
         const A1 = centro(a), B1 = centro(b);
@@ -297,18 +297,68 @@
       const titilar = gsap.to(cielo.querySelectorAll('.es'), { opacity: () => Math.random() * 0.7 + 0.1, duration: () => Math.random() * 1.8 + 0.8, repeat: -1, yoyo: true, ease: 'sine.inOut', stagger: { each: 0.02, from: 'random' }, paused: true });
       const marcas = [...capa.querySelectorAll('.c.enr')];
       const sub = capa.querySelector('.sub-c'), ley1 = capa.querySelector('.ley-1'), ley2 = capa.querySelector('.ley-2'), pie1 = capa.querySelector('.pie-1');
+      const noche = capa.querySelector('.noche'), arcosC = capa.querySelector('.arcos-c');
+      const estrellaN = capa.querySelector('.estrella-n'), rayoN = capa.querySelector('.rayo-n'), haloN = capa.querySelector('.halo-n'), ondaN = capa.querySelector('.onda-n');
+      const NUCLEO = { x: 960, y: 590 }; // donde se forma la estrella (coordenadas del lienzo)
+      const textos = {
+        oltp: { sub: 'esquema OLTP', ley1: '11 tablas operativas', pie: 'Esquema operativo · 11 tablas · 1,57 M registros' },
+        gold: { sub: 'modelo en constelación', ley1: '2 hechos · 6 dimensiones', pie: 'Constelación Kimball · 2 hechos · 6 dimensiones · 9 relaciones' },
+      };
+      const pintarTextos = e => { const t = textos[e === 'oltp' ? 'oltp' : 'gold']; sub.textContent = t.sub; ley1.textContent = t.ley1; pie1.textContent = t.pie; };
 
       function capaEstado(e) {
         // e: 'oltp' | 'gold' | 'enr' (estado final, sin animación)
-        tOltp.forEach(t => gsap.set(t.el, { opacity: e === 'oltp' ? 1 : 0, x: 0, y: 0, scale: 1 }));
-        tGold.forEach(t => gsap.set(t.el, { opacity: e === 'oltp' ? 0 : 1, scale: 1 }));
-        gsap.set(lazos, { strokeDasharray: '1 1', strokeDashoffset: e === 'oltp' ? 1 : 0 });
+        const dia = e === 'oltp';
+        capa.classList.toggle('dia', dia);
+        gsap.set(noche, { opacity: dia ? 0 : 1 });
+        gsap.set(arcosC, { opacity: dia ? 1 : 0 });
+        gsap.set(cielo, { opacity: dia ? 0 : 1 });
+        gsap.set(estrellaN, { visibility: 'hidden', scale: 0, rotation: 0, transformOrigin: '50% 50%' });
+        gsap.set(ondaN, { opacity: 0, attr: { r: 40 } });
+        tOltp.forEach(t => gsap.set(t.el, { opacity: dia ? 1 : 0, x: 0, y: 0, scale: 1, rotation: t.rot }));
+        tGold.forEach(t => gsap.set(t.el, { opacity: dia ? 0 : 1, x: 0, y: 0, scale: 1 }));
+        gsap.set(lazos, { strokeDasharray: '1 1', strokeDashoffset: dia ? 1 : 0 });
         gsap.set(chispas, { opacity: e === 'enr' ? 1 : 0 });
         gsap.set(marcas, { '--m': e === 'enr' ? 1 : 0, '--b': e === 'enr' ? 1 : 0, '--bs': e === 'enr' ? 1 : 0.4 });
-        sub.textContent = e === 'oltp' ? 'esquema OLTP' : 'modelo en constelación';
-        ley1.textContent = e === 'oltp' ? '11 tablas operativas' : '2 hechos · 6 dimensiones';
-        gsap.set(ley2, { opacity: e === 'enr' ? 1 : 0.25 });
-        pie1.textContent = e === 'oltp' ? 'Esquema operativo · 11 tablas · 1,57 M registros' : 'Constelación Kimball · 2 hechos · 6 dimensiones · 9 relaciones';
+        pintarTextos(e);
+        gsap.set([sub, ley1, pie1], { opacity: 1, y: 0 });
+        gsap.set(ley2, { opacity: e === 'enr' ? 1 : dia ? 0 : 0.25 });
+      }
+
+      // OLTP → estrella central → constelación
+      function formarConstelacion(tl) {
+        const hacia = t => ({ x: NUCLEO.x - t.x, y: NUCLEO.y - t.y });
+        // 1. las 11 tablas operativas se juntan en el centro
+        tl.to([sub, ley1, pie1], { opacity: 0, y: -10, duration: 0.35, ease: 'power2.in' }, 0);
+        tOltp.forEach((t, i) => {
+          const d = hacia(t);
+          tl.to(t.el, { x: d.x, y: d.y, scale: 0.12, rotation: t.rot + (i % 2 ? 140 : -140), duration: 1.05, ease: 'power3.in' }, 0.05 + i * 0.045)
+            .to(t.el, { opacity: 0, duration: 0.22, ease: 'power1.in' }, 0.05 + i * 0.045 + 0.85);
+        });
+        // 2. la estrella nace y crece con cada tabla que llega
+        tl.set(estrellaN, { visibility: 'visible' }, 0.3)
+          .fromTo(estrellaN, { scale: 0, rotation: -45 }, { scale: 0.45, rotation: 0, duration: 0.5, ease: 'back.out(2)' }, 0.3)
+          .to(estrellaN, { scale: 1, rotation: 90, duration: 1.05, ease: 'power2.in' }, 0.8)
+          .fromTo(haloN, { scale: 0.6, transformOrigin: '50% 50%' }, { scale: 1.25, duration: 1.05, ease: 'power2.in' }, 0.8)
+        // 3. se hace de noche mientras se forma
+          .to(arcosC, { opacity: 0, duration: 0.6 }, 0.25)
+          .to(noche, { opacity: 1, duration: 0.8, ease: 'power2.in' }, 0.6)
+          .add(() => capa.classList.remove('dia'), 0.95)
+        // 4. destello: la estrella estalla y de ahí sale la constelación
+          .to(estrellaN, { scale: 1.7, duration: 0.25, ease: 'power2.out' }, 1.85)
+          .to(estrellaN, { scale: 0, rotation: 180, duration: 0.55, ease: 'power3.in' }, 2.1)
+          .fromTo(ondaN, { attr: { r: 40 }, opacity: 1, strokeWidth: 6 }, { attr: { r: 1100 }, opacity: 0, strokeWidth: 1, duration: 1.4, ease: 'power2.out', immediateRender: false }, 1.95)
+          .fromTo(cielo, { opacity: 0 }, { opacity: 1, duration: 1.4, ease: 'power1.out' }, 1.95)
+          .set(estrellaN, { visibility: 'hidden' }, 2.65);
+        tGold.forEach((t, i) => {
+          const d = hacia(t);
+          tl.fromTo(t.el, { x: d.x, y: d.y, scale: 0.1, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 1.2, ease: 'expo.out' }, 2.0 + i * 0.06);
+        });
+        tl.fromTo(lazos, { strokeDasharray: '1 1', strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.9, stagger: 0.07, ease: 'power2.inOut' }, 2.45)
+          .add(() => pintarTextos('gold'), 2.0)
+          .fromTo([sub, ley1], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.08, immediateRender: false }, 2.05)
+          .to(ley2, { opacity: 0.25, duration: 0.6 }, 2.3)
+          .fromTo(pie1, { opacity: 0, y: 0 }, { opacity: 1, duration: 0.6, immediateRender: false }, 2.3);
       }
 
       function puntoGold() {
@@ -382,25 +432,16 @@
             const gb = caja(['icono-gold']); const z = { x: gb.x + gb.w * 0.3, y: gb.y + gb.h * 0.3, w: gb.w * 0.4, h: gb.h * 0.4 };
             encenderFlujos(['flecha-paso-3-gold'], instantaneo);
             tl.to(raiz, { attr: { viewBox: vb(z) }, duration: 1.3, ease: 'power3.in', onUpdate: pintarMapa }, 0)
-              .add(() => { capaEstado('oltp'); gsap.set(capa, { visibility: 'visible' }); ambienteCapa(true); }, 0.55)
+              .add(() => { capaEstado(p.capa); gsap.set(capa, { visibility: 'visible' }); ambienteCapa(true); }, 0.55)
               .fromTo(capa, { clipPath: `circle(0px at ${pt.x}px ${pt.y}px)` }, { clipPath: `circle(2300px at ${pt.x}px ${pt.y}px)`, duration: 1.2, ease: 'power3.inOut' }, 0.55)
               .from(capa.querySelector('.cab h3'), { yPercent: 60, opacity: 0, duration: 0.9 }, 1.2)
-              .from(capa.querySelectorAll('.cab .leyenda span, .pie span'), { opacity: 0, duration: 0.6, stagger: 0.08 }, 1.3)
-              .from(tOltp.map(t => t.el), { opacity: 0, scale: 0.7, y: 40, duration: 0.9, stagger: { each: 0.06, from: 'random' }, ease: 'back.out(1.6)' }, 1.15);
+              .from(capa.querySelectorAll('.cab .leyenda > span:not(.ley-2), .pie span'), { opacity: 0, duration: 0.6, stagger: 0.08 }, 1.3);
+            if (p.capa === 'oltp') tl.from(tOltp.map(t => t.el), { opacity: 0, scale: 0.7, y: 40, duration: 0.9, stagger: { each: 0.06, from: 'random' }, ease: 'back.out(1.6)' }, 1.15);
             capaVisible = true;
           }
           if (p.capa === 'gold' && prev === k - 1 && !desdeDiagrama) {
-            // el esquema OLTP se reordena en la constelación
-            tl.add(() => { sub.textContent = 'modelo en constelación'; ley1.textContent = '2 hechos · 6 dimensiones'; pie1.textContent = 'Constelación Kimball · 2 hechos · 6 dimensiones · 9 relaciones'; }, 0)
-              .fromTo(sub, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.7 }, 0.05);
-            tOltp.forEach((t, i) => {
-              const dest = t.va ? centro(t.va) : null;
-              const dx = dest ? dest.x - t.x : (t.x < 960 ? -700 : 700), dy = dest ? dest.y - t.y : 420;
-              tl.to(t.el, { x: dx, y: dy, rotation: 0, scale: dest ? 0.7 : 0.5, opacity: 0, duration: 1.15, ease: 'power3.inOut' }, 0.05 + i * 0.04);
-            });
-            tl.fromTo(tGold.map(t => t.el), { opacity: 0, scale: 0.75 }, { opacity: 1, scale: 1, duration: 1, stagger: 0.07, ease: 'expo.out' }, 0.75)
-              .fromTo(lazos, { strokeDasharray: '1 1', strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.9, stagger: 0.07, ease: 'power2.inOut' }, 1.1)
-              .fromTo(cielo, { opacity: 0.5 }, { opacity: 1, duration: 1.2 }, 0.8);
+            // el esquema OLTP se funde en una estrella y de ella nace la constelación
+            formarConstelacion(tl);
           } else if (p.capa === 'enr' && prev === k - 1) {
             tl.to(ley2, { opacity: 1, duration: 0.5 }, 0)
               .to(marcas, { '--m': 1, duration: 0.55, stagger: 0.09, ease: 'power3.out' }, 0.1)

@@ -13,6 +13,9 @@
 
   const marco = $('#marco'), stage = $('#stage');
   P.escala = 1;
+  /* Velocidad global: todas las animaciones GSAP corren 1.4× más rápido */
+  P.VELOCIDAD = 1.4;
+  gsap.globalTimeline.timeScale(P.VELOCIDAD);
   function ajustar() {
     const w = marco.clientWidth, h = marco.clientHeight;
     if (!w || !h) return;

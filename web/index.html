@@ -30,7 +30,7 @@
     <div class="logos">
       <img class="logo-dl" src="img/logos/devlights.svg" alt="Devlights" width="274" height="50">
       <span class="x">×</span>
-      <img class="logo-aws" src="img/logos/aws.svg" alt="AWS" width="74" height="54">
+      <img class="logo-aws" src="img/logos/aws.svg" alt="AWS" width="128" height="92">
     </div>
 
     <!-- Mini arquitectura, en el mismo lenguaje que el diagrama oficial -->
@@ -67,12 +67,12 @@
       <g class="pd-flechas" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
         <path class="pd-f" data-o="1" d="M962 268 H1080" stroke="#000" stroke-opacity=".6" marker-end="url(#p-punta)"/>
         <path class="pd-f" data-o="2" d="M1180 268 H1322" stroke="#000" stroke-opacity=".6" marker-end="url(#p-punta)"/>
-        <path class="pd-f" data-o="3" d="M1370 356 V404" stroke="#000" stroke-opacity=".6" marker-end="url(#p-punta)"/>
+        <path class="pd-f" data-o="3" d="M1370 314 V402" stroke="#000" stroke-opacity=".6" marker-end="url(#p-punta)"/>
         <path class="pd-f" data-o="4" d="M886 530 H904" stroke="#ed5700" marker-end="url(#p-punta-n)"/>
         <path class="pd-f" data-o="5" d="M946 530 H1150" stroke="#ed5700" marker-end="url(#p-punta-n)"/>
         <path class="pd-f" data-o="6" d="M1196 530 H1400" stroke="#ed5700" marker-end="url(#p-punta-n)"/>
         <path class="pd-f" data-o="7" d="M1446 530 H1536" stroke="#ed5700" marker-end="url(#p-punta-n)"/>
-        <path class="pd-f" data-o="8" d="M1622 676 L1586 798" stroke="#000" stroke-opacity=".6" marker-end="url(#p-punta)"/>
+        <path class="pd-f" data-o="8" d="M1592 652 L1599 798" stroke="#000" stroke-opacity=".6" marker-end="url(#p-punta)"/>
         <path class="pd-f" data-o="9" d="M1286 878 H1184" stroke="#000" stroke-opacity=".6" marker-end="url(#p-punta)"/>
         <path class="pd-f" data-o="10" d="M1098 878 H982" stroke="#000" stroke-opacity=".6" marker-end="url(#p-punta)"/>
         <path class="pd-f" data-o="10" d="M1704 878 H1756" stroke="#000" stroke-opacity=".6" stroke-dasharray="7 4.5" marker-end="url(#p-punta)"/>
@@ -106,9 +106,9 @@
         <g class="pd-n" data-o="10"><text x="1800" y="838" font-size="17">AI Model</text><image href="img/diagrama/amazon-bedrock.png" x="1768" y="846" width="64" height="64"/><text x="1800" y="930" font-size="15" font-style="italic">Amazon Bedrock</text></g>
       </g>
       <circle class="pd-pulso" r="8" fill="#ed5700" stroke="#fff" stroke-width="3" opacity="0"/>
-      <path class="pd-ruta" data-r="0" d="M962 268 H1370 V404" fill="none"/>
+      <path class="pd-ruta" data-r="0" d="M962 268 H1370 V402" fill="none"/>
       <path class="pd-ruta" data-r="1" d="M886 530 H1562" fill="none"/>
-      <path class="pd-ruta" data-r="2" d="M1622 676 L1586 798 M1286 878 H982" fill="none"/>
+      <path class="pd-ruta" data-r="2" d="M1592 652 L1599 798 M1286 878 H982" fill="none"/>
     </svg>
 
     <h1 class="gigante titulo">Olist<span class="acento">.</span></h1>
@@ -464,13 +464,30 @@
     </div>
 
     <!-- Al entrar en Gold: del esquema OLTP a la constelación -->
-    <div id="constelacion">
+    <div id="constelacion" class="dia">
+      <div class="noche"></div>
+      <svg class="arcos-c" viewBox="0 0 1920 1080" aria-hidden="true">
+        <circle cx="1920" cy="1080" r="250" fill="#e1a16a"/><circle cx="1920" cy="1080" r="190" fill="#ffad87"/><circle cx="1920" cy="1080" r="130" fill="#ffe5de"/>
+      </svg>
       <svg class="estrellas" viewBox="0 0 1920 1080" aria-hidden="true"><g class="cielo"></g><g class="lazos" fill="none"></g></svg>
       <div class="cab">
         <h3>Gold <span class="sub-c">esquema OLTP</span></h3>
         <div class="leyenda mono"><span class="ley-1">11 tablas operativas</span><span class="ley-2"><b>✦</b> enriquecimientos</span></div>
       </div>
       <div class="tablas-c"></div>
+      <svg class="nucleo" viewBox="0 0 1920 1080" aria-hidden="true">
+        <defs>
+          <radialGradient id="nucleo-halo"><stop offset="0" stop-color="#fff4c4" stop-opacity=".95"/><stop offset=".25" stop-color="#f2d64b" stop-opacity=".55"/><stop offset="1" stop-color="#ed5700" stop-opacity="0"/></radialGradient>
+        </defs>
+        <g transform="translate(960 590)">
+          <circle class="onda-n" r="40" fill="none" stroke="#f2d64b" stroke-width="3" opacity="0"/>
+          <g class="estrella-n">
+            <circle class="halo-n" r="190" fill="url(#nucleo-halo)"/>
+            <path class="rayo-n" d="M0 -78 C7 -14 14 -7 78 0 C14 7 7 14 0 78 C-7 14 -14 7 -78 0 C-14 -7 -7 -14 0 -78 Z" fill="#f2d64b"/>
+            <path d="M0 -40 C4 -8 8 -4 40 0 C8 4 4 8 0 40 C-4 8 -8 4 -40 0 C-8 -4 -4 -8 0 -40 Z" fill="#fff8de"/>
+          </g>
+        </g>
+      </svg>
       <div class="pie mono"><span class="pie-1">Constelación Kimball · 2 hechos · 6 dimensiones · 9 relaciones</span><span>Capa Gold · PostgreSQL</span></div>
     </div>
   </section>
@@ -525,7 +542,7 @@
       <li><span>Estefano Zappa</span><small class="mono">Grupo 10</small></li>
       <li><span>Gonzalo Acosta</span><small class="mono">Grupo 10</small></li>
     </ul>
-    <div class="logos"><img src="img/logos/devlights.svg" alt="Devlights" width="274" height="50"><span class="x">×</span><img src="img/logos/aws.svg" alt="AWS" width="74" height="54"></div>
+    <div class="logos"><img src="img/logos/devlights.svg" alt="Devlights" width="274" height="50"><span class="x">×</span><img src="img/logos/aws.svg" alt="AWS" width="128" height="92"></div>
     <div class="enlace mono">Bootcamp 5.0 — Data &amp; Cloud · Olist Analytics Cloud Platform</div>
   </section>
 
